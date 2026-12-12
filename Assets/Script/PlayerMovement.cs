@@ -30,12 +30,6 @@ public class PlayerMovement : MonoBehaviour
     public float airMultiplier;
     bool readyToJump;
 
-<<<<<<< Updated upstream
-=======
-    [Header("Interaction")]
-    public Interaction interaction;
-
->>>>>>> Stashed changes
     [Header("Crouching")]
     public float crouchSpeed;
     public float crouchYScale;
@@ -110,28 +104,18 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-<<<<<<< Updated upstream
         if (isTransitioning) return; 
         
-=======
-        if (isTransitioning) return;
-
->>>>>>> Stashed changes
         grounded = Physics.Raycast(transform.position, currentGravity.normalized, playerHeight * 0.5f + 0.2f, whatIsGround);
 
         if (grounded)
         {
             rb.linearDamping = groundDrag;
-<<<<<<< Updated upstream
             isDroppingFromGrapple = false; 
-=======
-            isDroppingFromGrapple = false;
->>>>>>> Stashed changes
 
             Dashing dashingScript = GetComponent<Dashing>();
             if (dashingScript != null) dashingScript.ResetDashCount();
         }
-<<<<<<< Updated upstream
         else 
         { 
             // 🌟 에러 해결! 존재하지 않는 변수 호출을 지웠습니다.
@@ -140,11 +124,6 @@ public class PlayerMovement : MonoBehaviour
                 rb.linearDamping = groundDrag;
             else 
                 rb.linearDamping = 0; 
-=======
-        else
-        {
-            rb.linearDamping = 0f;
->>>>>>> Stashed changes
         }
 
         MyInput();
@@ -186,14 +165,6 @@ public class PlayerMovement : MonoBehaviour
             transform.localScale = new Vector3(transform.localScale.x, startYScale, transform.localScale.z);
             if (grounded) rb.AddForce(currentGravity.normalized * 5f, ForceMode.Impulse);
         }
-<<<<<<< Updated upstream
-=======
-
-        if (Input.GetKeyDown(interactionKey) && interaction != null)
-        {
-            interaction.InteractWithTarget();
-        }
->>>>>>> Stashed changes
     }
 
     private void StateHandler()
@@ -687,7 +658,6 @@ public class PlayerMovement : MonoBehaviour
 
 //     private void StateHandler()
 //     {
-<<<<<<< Updated upstream
 //         if (swinging)
 //         {
 //             state = MovementState.swinging;
@@ -719,13 +689,6 @@ public class PlayerMovement : MonoBehaviour
         
 
 //         // Mode - Sliding
-=======
-//         if (swinging) state = MovementState.swinging;
-//         else if (grappling) state = MovementState.grappling;
-//         else if (freeze) { state = MovementState.freeze; moveSpeed = 0; rb.linearVelocity = Vector3.zero; }
-//         else if (dashing) { state = MovementState.dashing; desiredMoveSpeed = dashSpeed; speedChangeFactor = dashSpeedChangeFactor; }
-//         else if (wallrunning) { state = MovementState.wallrunning; desiredMoveSpeed = wallrunSpeed; }
->>>>>>> Stashed changes
 //         else if (sliding)
 //         {
 //             state = MovementState.sliding;
@@ -895,10 +858,7 @@ public class PlayerMovement : MonoBehaviour
 //         return Vector3.ProjectOnPlane(direction, slopeHit.normal).normalized;
 //     }
 
-<<<<<<< Updated upstream
     
-=======
->>>>>>> Stashed changes
 //     private Vector3 CalculateJumpVelocity(Vector3 startPoint, Vector3 endPoint, float trajectoryHeight)
 //     {
 //         Vector3 gravityUp = -currentGravity.normalized;

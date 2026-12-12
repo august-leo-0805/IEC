@@ -28,17 +28,10 @@ public class Dashing : MonoBehaviour
     public bool disableGravity = false;
     public bool resetVel = true;
 
-<<<<<<< Updated upstream
-    // 🌟 새롭게 추가된 공중 관성 조절 시스템
     [Header("Momentum Settings")]
     [Range(0f, 1f)]
     [Tooltip("공중 대시 시 기존 관성을 얼마나 유지할지 설정합니다. (0 = 완전정지, 1 = 100% 유지)")]
     public float momentumRetention = 0.2f; // 기본값: 기존 속도의 20%만 유지
-=======
-    [Header("Momentum Settings")]
-    [Range(0f, 1f)]
-    public float momentumRetention = 0.2f;
->>>>>>> Stashed changes
 
     [Header("Cooldown")]
     public float dashCd;
@@ -58,10 +51,7 @@ public class Dashing : MonoBehaviour
     {
         if (pm != null && pm.isTransitioning) return;
 
-<<<<<<< Updated upstream
         // 남은 대시 횟수가 있을 때만 발동
-=======
->>>>>>> Stashed changes
         if (Input.GetKeyDown(dashKey) && dashesLeft > 0 && dashCdTimer <= 0)
             Dash();
 
@@ -74,15 +64,10 @@ public class Dashing : MonoBehaviour
         if (dashCdTimer > 0) return;
         else dashCdTimer = dashCd;
 
-<<<<<<< Updated upstream
         dashesLeft--; // 대시 사용 시 횟수 차감
-=======
-        dashesLeft--;
->>>>>>> Stashed changes
         pm.dashing = true;
 
-        // 🌟 수정 1: 그래플 상태 강제 리셋 (무한 가속도 우주 발사 버그 완벽 차단!)
-        // 속도 제한(SpeedControl)을 마비시키던 그래플 상태를 대시 시점에 강제로 해제합니다.
+   
         if (pm.activeGrapple || pm.grappling)
         {
             pm.activeGrapple = false;
@@ -114,23 +99,14 @@ public class Dashing : MonoBehaviour
     private Vector3 delayedForceToApply;
     private void DelayedDashForce()
     {
-<<<<<<< Updated upstream
-        // 🌟 관성 조절 로직 적용!
         if (pm.state == PlayerMovement.MovementState.air || pm.state == PlayerMovement.MovementState.grappling)
         {
             // 공중이거나 그래플링 중일 때는 인스펙터에서 설정한 배율만큼만 속도를 남깁니다.
-=======
-        if (pm.state == PlayerMovement.MovementState.air || pm.state == PlayerMovement.MovementState.grappling)
-        {
->>>>>>> Stashed changes
             rb.linearVelocity = rb.linearVelocity * momentumRetention;
         }
         else if (resetVel)
         {
-<<<<<<< Updated upstream
             // 땅에 있을 때는 기존처럼 속도를 완전히 0으로 만들고 깔끔하게 대시합니다.
-=======
->>>>>>> Stashed changes
             rb.linearVelocity = Vector3.zero;
         }
 
@@ -164,23 +140,21 @@ public class Dashing : MonoBehaviour
         if (verticalInput == 0 && horizontalInput == 0)
             direction = forwardOnWall;
 
-<<<<<<< Updated upstream
-        return direction.normalized;
-    }
+    // 중력이 아래일 때만 월드 Y를 지운다. 벽/천장 중력에서는 이미 평면 투영된 방향을 그대로 쓴다.
+    if (pm.currentGravity == Vector3.down)
+        direction.y = 0;
+    else
+        direction = Vector3.ProjectOnPlane(direction, pm.currentGravity);
 
-    // 외부에서 대시 횟수를 다시 채워줄 때 호출하는 함수
-=======
-        // 🚨 수정 2: direction.y = 0; 삭제!!
-        // 이 한 줄 때문에 벽에서 W(앞)를 누르면 Y축 상승이 잘려나가고 옆으로만 튕겨 나갔던 것입니다!
+            return direction.normalized;
+        }
 
-        return direction.normalized;
-    }
+// 외부에서 대시 횟수를 다시 채워줄 때 호출하는 함수
+public void ResetDashCount()
+        {
+            dashesLeft = maxDashes;
+        }
 
->>>>>>> Stashed changes
-    public void ResetDashCount()
-    {
-        dashesLeft = maxDashes;
-    }
 }
 
 // using System.Collections;

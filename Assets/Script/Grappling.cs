@@ -15,6 +15,8 @@ public class Grappling : MonoBehaviour
     public float maxGrappleDistance;
     public float grappleDelayTime;
     public float overshootYAxis;
+    [Tooltip("거리에 비례해 더해지는 호 높이 배율. 낮출수록 그래플 속도가 느려진다 (원래 0.3)")]
+    public float distanceOvershoot = 0.15f;
 
     private Vector3 grapplePoint;
 
@@ -96,14 +98,14 @@ public class Grappling : MonoBehaviour
         Vector3 lowestPoint = transform.position - gravityUp * 1f;
 
         float distance = Vector3.Distance(transform.position, grapplePoint);
-        float dynamicOvershoot = overshootYAxis + (distance * 0.3f); 
+        float dynamicOvershoot = overshootYAxis + (distance * distanceOvershoot);
 
         float grapplePointRelativeYPos = Vector3.Dot(grapplePoint - lowestPoint, gravityUp);
         float highestPointOnArc = grapplePointRelativeYPos + dynamicOvershoot;
 
         if (grapplePointRelativeYPos < 0) highestPointOnArc = dynamicOvershoot;
 
-        Vector3 finalDestination = grapplePoint + (gravityUp * 1.5f); 
+        Vector3 finalDestination = grapplePoint + (gravityUp * 1.5f);
 
         pm.JumpToPosition(finalDestination, highestPointOnArc);
 
@@ -122,7 +124,7 @@ public class Grappling : MonoBehaviour
         pm.state = PlayerMovement.MovementState.air;
 
         // 🌟 그래플이 끝나고 공중에서 떨어질 때, 천천히 떨어지도록 감속 플래그 ON!
-        pm.isDroppingFromGrapple = true; 
+        pm.isDroppingFromGrapple = true;
     }
 
     public bool IsGrappling()
@@ -272,7 +274,7 @@ public class Grappling : MonoBehaviour
 
 //         Invoke(nameof(StopGrapple), 1f);
 //     }
-   
+
 //     public void StopGrapple()
 //     {
 //         pm.freeze = false;

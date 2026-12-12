@@ -5,9 +5,24 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/PenguinScene.unity
     guid: 916b56446843a3048986f70f70353500
+  - enabled: 0
+    path: Assets/Scenes/LabEscape.unity
+    guid: dfed97f126dbe0d48839bd5a1c1c8f83
+  - enabled: 1
+    path: Assets/Scenes/TutorialScene.unity
+    guid: 7ae2f45764494fd43b5b3a00d6ff8371
+  - enabled: 1
+    path: Assets/Scenes/Stage1.unity
+    guid: d4fdd515332195e49ba4717cb9f7819a
+  - enabled: 0
+    path: Assets/Scenes/TutorialScene.unity
+    guid: 7ae2f45764494fd43b5b3a00d6ff8371
+  - enabled: 1
+    path: Assets/Scenes/TutorialScene.unity
+    guid: 7ae2f45764494fd43b5b3a00d6ff8371
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
